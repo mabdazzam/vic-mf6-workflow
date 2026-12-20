@@ -9,9 +9,7 @@ RUN /opt/venv/bin/python -m pip install --no-cache-dir \
         --requirement /opt/requirements-workflow.txt \
     && rm -f /opt/requirements-workflow.txt
 
-COPY manuscript /opt/vic-mf6-workflow/manuscript
-COPY examples /opt/vic-mf6-workflow/examples
-COPY scripts /opt/vic-mf6-workflow/scripts
+COPY . /opt/vic-mf6-workflow
 RUN chown -R vicmf6 /opt/vic-mf6-workflow
 
 USER vicmf6
