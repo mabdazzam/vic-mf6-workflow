@@ -1,0 +1,38 @@
+{
+  "split_versus_reference": {
+    "improved_event_volume_both": false,
+    "improved_daily_NSE_both": true,
+    "low_flow_within_margin_both": false,
+    "wells_within_margin_both": true
+  },
+  "fast_versus_split": {
+    "improved_event_volume_both": true,
+    "improved_daily_NSE_both": true,
+    "low_flow_within_margin_both": true,
+    "wells_within_margin_both": true
+  },
+  "fast_versus_reference": {
+    "improved_event_volume_both": true,
+    "improved_daily_NSE_both": true,
+    "low_flow_within_margin_both": false,
+    "wells_within_margin_both": true
+  },
+  "weighted_versus_reference": {
+    "improved_event_volume_both": true,
+    "improved_daily_NSE_both": true,
+    "low_flow_within_margin_both": true,
+    "wells_within_margin_both": false
+  },
+  "weighted_versus_fast": {
+    "improved_event_volume_both": true,
+    "improved_daily_NSE_both": true,
+    "low_flow_within_margin_both": true,
+    "wells_within_margin_both": false
+  },
+  "moderate_versus_reference": {
+    "improved_event_volume_both": true,
+    "improved_daily_NSE_both": true,
+    "low_flow_within_margin_both": true,
+    "wells_within_margin_both": true
+  }
+}

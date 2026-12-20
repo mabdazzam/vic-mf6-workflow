@@ -1,0 +1,53 @@
+{
+  "selection": {
+    "evaluation": "648b262c169439b8",
+    "parameters": {
+      "gw_k_scale": 7.654237805617819,
+      "gw_kv_scale": 0.4344211957432259,
+      "sy": 0.07556190914090477,
+      "bedrock_sy": 0.016757728899117766,
+      "drain_scale": 0.8860686790787069,
+      "deep_resistance_length_m": 101.3530121523833
+    },
+    "objective": 0.8919539673881776,
+    "evaluations": 240,
+    "generations": 4,
+    "optimizer_converged": false,
+    "message": "Maximum number of iterations has been exceeded."
+  },
+  "best_of_all_evaluations": {
+    "evaluation": "648b262c169439b8",
+    "objective": 0.8919539673881776
+  },
+  "final_generation": {
+    "generation": 4,
+    "parameters": {
+      "gw_k_scale": 7.654237805617819,
+      "gw_kv_scale": 0.4344211957432259,
+      "sy": 0.07556190914090477,
+      "bedrock_sy": 0.016757728899117766,
+      "drain_scale": 0.8860686790787069,
+      "deep_resistance_length_m": 101.3530121523833
+    },
+    "convergence": 0.01891614221688084
+  },
+  "checks": {
+    "inputs": {
+      "passed": true,
+      "selected_vic_reproduced": true,
+      "recharge_m3": 194220.86940438085,
+      "surface_runoff_m3": 6240.757292658138,
+      "windows": 11688,
+      "cells": 625,
+      "groundwater_feedback": false
+    },
+    "gate": {
+      "passed": true,
+      "prescribed_recharge_budget_verified": true,
+      "restart_max_head_difference_m": 0.0,
+      "native_seconds_per_day": 0.648920925334096,
+      "max_budget_residual_m3": 1.6018551374230583e-08
+    }
+  },
+  "slurm_accounting": "710512|COMPLETED|0:0|00:07:00\n710512.batch|COMPLETED|0:0|00:07:00\n710512.extern|COMPLETED|0:0|00:07:00\n710513|COMPLETED|0:0|00:00:11\n710513.batch|COMPLETED|0:0|00:00:11\n710513.extern|COMPLETED|0:0|00:00:11\n710824|COMPLETED|0:0|00:01:09\n710824.batch|COMPLETED|0:0|00:01:09\n710824.extern|COMPLETED|0:0|00:01:09\n710825|COMPLETED|0:0|00:54:46\n710825.batch|COMPLETED|0:0|00:54:46\n710825.extern|COMPLETED|0:0|00:54:46\n"
+}

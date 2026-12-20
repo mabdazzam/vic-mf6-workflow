@@ -2,5 +2,7 @@
 __pycache__/
 *.pyc
 results/
+# recorded outputs of the calibration runs are kept
+!/calibration/**/results/
 work/
 .cache/

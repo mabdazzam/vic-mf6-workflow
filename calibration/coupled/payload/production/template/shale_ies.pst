@@ -1,0 +1,33 @@
+pcf version=2
+* control data keyword
+pestmode                                 estimation
+noptmax                                 4
+svdmode                                 1
+maxsing                          10000000
+eigthresh                           1e-06
+eigwrite                                1
+ies_num_reals                  80
+ies_parameter_ensemble         prior_parameters.csv
+parcov_filename                prior.cov
+ies_include_base               false
+ies_no_noise                   true
+ies_enforce_bounds             true
+ies_subset_size                8
+ies_lambda_mults               0.1,1.0,10.0
+lambda_scale_fac               0.5,1.0
+ies_save_binary                True
+overdue_resched_fac            1000000
+overdue_giveup_fac             1000000
+overdue_giveup_minutes         360
+* parameter groups external
+shale_ies.pargp_data.csv
+* parameter data external
+shale_ies.par_data.csv
+* observation data external
+shale_ies.obs_data.csv
+* model command line
+python3 /scratch/abdazzam/shale-hills-ies-v1/two-well-v1/source/ies_forward.py
+* model input external
+shale_ies.tplfile_data.csv
+* model output external
+shale_ies.insfile_data.csv

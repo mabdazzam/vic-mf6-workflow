@@ -1,0 +1,43 @@
+{
+  "container": {
+    "image": "vic-mf6:shale-ies-20261123",
+    "built_from": "container/Dockerfile (base image vic-mf6:regional-hpc-20261012), docker build --network=host",
+    "docker_archive": "shale-ies-20261123.tar",
+    "docker_archive_bytes": 2212828160,
+    "docker_archive_sha256": "8c444285097a88e43e32b798ab7e91cd978f27ac084e63e577de9c4043171404",
+    "image_id_prefix": "89988bc969b7",
+    "sif": "/scratch/abdazzam/shale-hills-ies-v1/runtime/shale.sif, built on the cluster by container/convert.sh (apptainer build ... docker-archive://shale-ies-20261123.tar); its sha256 was written only to shale.sif.sha256 on the cluster",
+    "python": {
+      "flopy": "3.9.5",
+      "geopandas": "1.1.1",
+      "mpi4py": "4.1.1",
+      "netCDF4": "1.7.3",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "pyemu": "1.7.0",
+      "pyproj": "3.7.2",
+      "PyYAML": "6.0.3",
+      "scipy": "1.18.1",
+      "xmipy": "1.5.0"
+    }
+  },
+  "mf6": {
+    "library": "/opt/shale/lib/libmf6.so",
+    "library_sha256": "4ee6e96032385b20457f205ac38178f555d0e1d86c29f43f167f104e80ef0367",
+    "executable": "/opt/shale/bin/mf6",
+    "executable_sha256": "a89cddfbae67d9e5ea75d6ceffceb2a5fe12b144108a301481165d6fd1f1b4e6",
+    "version": "6.7.0.dev3 (preliminary) 09/29/2025",
+    "note": "native mf6 executable with RCHA recharge from the selected standalone VIC run; no API, no coupler"
+  },
+  "flopy": "3.9.5",
+  "optimizer": {
+    "program": "scipy.optimize.differential_evolution",
+    "scipy": "1.18.1",
+    "settings": "payload/config.json (seed 20261129, popsize 8, maxiter 4, updating deferred, polish False, tol 0.01, atol 0, 16 workers)"
+  },
+  "recharge_source": "standalone VIC evaluation 6927cf98f401e786",
+  "scripts": {
+    "standalone_mf6_py_sha256": "062e9ce1ebad09fd87407121e201cc3663611bb0eefd1c0a562420dbbb754555",
+    "note": "payload/standalone_mf6.py was last written 2026-11-30 10:30 (-0700), when the recover phase was added for jobs 710824 and 710825; no separate copy of the script as run by the failed first calibrate job 710514 was found"
+  }
+}

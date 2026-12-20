@@ -1,0 +1,81 @@
+{
+  "baseline_parameters": {
+    "soil_depth_scale": 2.0,
+    "soil_k_scale": 0.7730481551751548,
+    "gw_k_scale": 7.999999999999999,
+    "sy": 0.0783287317879891,
+    "infilt": 0.009035917711134342,
+    "rmin_scale": 0.5758714775483269,
+    "exchange_scale": 0.027190547694454004,
+    "drain_scale": 0.32561193862738397,
+    "channel_refinement": 2,
+    "observation_reference": "noaa_point_v1",
+    "bedrock_thickness_m": 2.0,
+    "channel_resistance": "bed_only",
+    "soil_stress_mode": "retention",
+    "forcing_directory": "/scratch/abdazzam/shale-hills-ies-v1/two-well-v1/forcing",
+    "process_diagnostics": true,
+    "gw_kv_scale": 1.817866631828317,
+    "bedrock_sy": 0.016323136372641444,
+    "deep_resistance_length_m": 109.71751282053602
+  },
+  "vic_executable": "/opt/shale/bin/vic_image.exe",
+  "forcing_prefix": "/scratch/abdazzam/shale-hills-ies-v1/paper-case-v1/gate/work/models/forcing-9d6a41be234b-bdc85d4937c8/forcing.",
+  "parameters": [
+    "Ds",
+    "Dsmax",
+    "Ws",
+    "infilt",
+    "soil_k_scale",
+    "rmin_scale"
+  ],
+  "bounds": {
+    "Ds": [
+      0.001,
+      0.9
+    ],
+    "Dsmax": [
+      0.1,
+      30.0
+    ],
+    "Ws": [
+      0.1,
+      0.99
+    ],
+    "infilt": [
+      0.005,
+      0.3
+    ],
+    "soil_k_scale": [
+      0.3,
+      3.0
+    ],
+    "rmin_scale": [
+      0.5,
+      1.658
+    ]
+  },
+  "logarithmic": {
+    "Ds": true,
+    "Dsmax": true,
+    "Ws": false,
+    "infilt": true,
+    "soil_k_scale": true,
+    "rmin_scale": true
+  },
+  "workers": 16,
+  "seed": 20261129,
+  "popsize": 8,
+  "maxiter": 4,
+  "method": "SciPy differential evolution, 48 initial members and up to four generations (240 evaluations), deferred parallel updates, no polishing. Independent ARNO/land calibration; existing frozen flow targets only.",
+  "period": "2008 initialization, 2009\u20132010 streamflow fitting. Best member continues from its own state through 2011 after selection.",
+  "hydrology": "Native ARNO baseflow with every VIC_GW_* environment variable removed. No MF6 execution or groundwater head/supply input. Outlet is area-summed runoff + ARNO baseflow with the same instantaneous small-catchment delivery assumption.",
+  "comparison": "Flow-only calibration differs from joint coupled calibration; report objectives and effort. 2011 was previously inspected and is an evaluation, not untouched validation. No claim of global optimum.",
+  "priors": "ARNO Ds/Ws fractions and Dsmax mm/day; c fixed at VIC conventional 2. ARNO ranges are declared broad search bounds, not site measurements. Other three bounds match existing study calibration.",
+  "source": "https://vic.readthedocs.io/en/master/Documentation/Drivers/Classic/SoilParam/",
+  "input_hashes": {
+    "domain.nc": "4a4ebace4194f48c6e4f78f8159fdd7a8dd2483cff20e91c97a660bbb8536939",
+    "parameters.nc": "49649790222022e4b785bf43c9181363a69c5193525fa0bdf3b123f9f3c3c6ef",
+    "geometry.npz": "ced198565151883afd6becdeb49105921e3635c7398dca86114b31aa0aceccc6"
+  }
+}

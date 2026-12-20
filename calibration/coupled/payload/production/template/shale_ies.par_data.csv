@@ -1,0 +1,11 @@
+parnme,partrans,parchglim,parval1,parlbnd,parubnd,pargp,scale,offset,dercom
+bedrock_sy,log,factor,0.016415819352805824,0.005,0.035,mf6,1.0,0.0,1
+deep_resistance_length_m,log,factor,115.16189552559183,100.0,10000.0,mf6,1.0,0.0,1
+drain_scale,log,factor,0.27946393243228607,0.05,2.0,mf6,1.0,0.0,1
+exchange_scale,log,factor,0.02660541329756333,0.003,0.03,vic,1.0,0.0,1
+gw_k_scale,log,factor,6.924361226548534,0.5,8.0,mf6,1.0,0.0,1
+gw_kv_scale,log,factor,1.7709606930424548,0.189,5.0,mf6,1.0,0.0,1
+infilt,log,factor,0.00947002105001608,0.005,0.3,vic,1.0,0.0,1
+rmin_scale,log,factor,0.5709823964083591,0.5,1.658,vic,1.0,0.0,1
+soil_k_scale,log,factor,0.7168210817709235,0.3,3.0,vic,1.0,0.0,1
+sy,log,factor,0.07940574815706897,0.05,0.25,mf6,1.0,0.0,1

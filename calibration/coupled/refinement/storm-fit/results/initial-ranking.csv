@@ -1,0 +1,5 @@
+model,eligible_balanced,storm_ratio
+yield,False,0.8724953583590892
+joint,False,0.8755496683128765
+reference,False,1.0
+soil,False,1.0014699812267356

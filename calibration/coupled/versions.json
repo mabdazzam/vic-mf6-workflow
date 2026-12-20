@@ -1,0 +1,78 @@
+{
+  "calibration": {
+    "optimizer": {
+      "program": "PEST++ pestpp-ies",
+      "version": "5.2.16",
+      "binary": "payload/bin/pestpp-ies (not copied, 3,169,744 bytes)",
+      "sha256": "3cf9d0283221c1c7aedd2f6a9dfc9aa69072208c76155d890b0826e29c6ca433"
+    },
+    "container": {
+      "image": "vic-mf6:shale-ies-20261123",
+      "built_from": "container/Dockerfile (base image vic-mf6:regional-hpc-20261012), docker build --network=host",
+      "docker_archive": "shale-ies-20261123.tar",
+      "docker_archive_bytes": 2212828160,
+      "docker_archive_sha256": "8c444285097a88e43e32b798ab7e91cd978f27ac084e63e577de9c4043171404",
+      "image_id_prefix": "89988bc969b7",
+      "sif": "/scratch/abdazzam/shale-hills-ies-v1/runtime/shale.sif, built on the cluster by container/convert.sh (apptainer build ... docker-archive://shale-ies-20261123.tar); its sha256 was written only to shale.sif.sha256 on the cluster",
+      "python": {
+        "flopy": "3.9.5",
+        "geopandas": "1.1.1",
+        "mpi4py": "4.1.1",
+        "netCDF4": "1.7.3",
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "pyemu": "1.7.0",
+        "pyproj": "3.7.2",
+        "PyYAML": "6.0.3",
+        "scipy": "1.18.1",
+        "xmipy": "1.5.0"
+      }
+    },
+    "vic": {
+      "executable": "/opt/shale/bin/vic_image.exe",
+      "sha256": "022a33d88229b396225b883221ead8e87132a0a9bfa1558c243f5ab73476dffd",
+      "version": "VIC 5.0.1 image driver, GIT tag shale-supply-fingerprinted, GCC 13.3.0",
+      "base_vic_commit": "e7bee51c6856d8b7a23dfe8613867ed90f177b5e (vic-mf6 bundle VIC, as recorded by studies/cesm-scaling-discovery/README.txt)",
+      "runoff_c_sha256": "705fafacf9bac9b8ae71fecae91f4003da88ae0afb896ff37d0b9c1d9db894a5",
+      "supply_patch": "container/context/groundwater-supply.patch (sha256 7f0641b2ba02eeb00bdce7be744f5d68094363c77f7d32cad2e2e8931aab4f51)",
+      "source_hashes": "container/context/source_fingerprints.json"
+    },
+    "mf6": {
+      "library": "/opt/shale/lib/libmf6.so",
+      "library_sha256": "4ee6e96032385b20457f205ac38178f555d0e1d86c29f43f167f104e80ef0367",
+      "executable": "/opt/shale/bin/mf6",
+      "executable_sha256": "a89cddfbae67d9e5ea75d6ceffceb2a5fe12b144108a301481165d6fd1f1b4e6",
+      "version": "6.7.0.dev3 (preliminary) 09/29/2025"
+    },
+    "coupler": {
+      "name": "study forward model payload/source/model.py (image-driver VIC per 3 h window, MF6 through the API package)",
+      "model_py_sha256": "33ed1c1a48c848c3ab5cc9867dc822a73d2f6d440a36034ade11c2e6319d44f8",
+      "vicmf6_mf6_py_sha256": "41f4dd6a7959611f5178caa2b429e4966671dc0a65e4c5856c99093b5a7fbc07",
+      "bundle_root": "/scratch/abdazzam/shale-hills-ies-v1/bundle"
+    },
+    "payload_hashes": "payload/design.json \"files\" lists the sha256 of every payload file as frozen on 2026-11-28"
+  },
+  "refinement": {
+    "note": "Best member replayed, shallow-horizon test, storm refinement and saturated-return replay ran on a workstation with the vic-mf6 framework and the VIC CESM-driver library, not on the cluster.",
+    "framework": {
+      "repository": "vic-mf6-submit (origin git@github.com:mabdazzam/vic-mf6.git)",
+      "commit": "3f255f5893bda2ef71ff439e1007c8d36d15550d",
+      "working_tree": "uncommitted changes; 90 file hashes in studies/shale_hills/verification/cesm-field-replay/provenance.json (9 of them differ from the current tree)"
+    },
+    "vic_library": {
+      "path": "studies/cesm-scaling-discovery/payload/libvic_shale.so",
+      "sha256": "20865948ffb4380cf99f9f9e6b806130158c028cc5a0f161de9aed74171d32fa",
+      "build": "payload/native/build_cesm.sh on payload/field/shale (VIC CESM driver with the Shale Hills upward-supply rule read from aquifer.txt)"
+    },
+    "mf6_library": {
+      "path": "vic-mf6-submit/build/stehekin-full-6gQzJnKk/mf6-build/srcbmi/libmf6.so",
+      "sha256": "354a94f79d2fc187a828a2650a0d1fe4f6b2d441ce460fc11099e67a1b88e7b1",
+      "version": "MODFLOW 6 EXTENDED 6.7.0.dev3 (preliminary) 09/29/2025, compiled Dec 3 2026 with GCC 15.2.0"
+    },
+    "saturated_return_library": {
+      "path": "studies/shale_hills/verification/saturated-return/build/libvic_shale.so",
+      "sha256": "5231ddf493302d98e2c29edfc0502930904cc37f57179d15c0a9042eea4f8276",
+      "note": "revised rule, used after calibration; parameters not refitted"
+    }
+  }
+}

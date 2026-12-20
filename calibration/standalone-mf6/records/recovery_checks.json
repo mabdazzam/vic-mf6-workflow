@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "recovered": [
+    "53bb93ea24398b39"
+  ],
+  "cached_scores": 35,
+  "method": "Reprocess normally terminated native outputs; no changed heads, recharge or parameters. Restart deterministic optimizer with original seed and cached member scores."
+}

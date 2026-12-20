@@ -1,0 +1,32 @@
+{
+  "archive_member": "20261129T031752Z-2186dcb51957",
+  "cases": {
+    "yield": {
+      "sy": 0.05897649394476756,
+      "soil_k_scale": 1.7090251638790477,
+      "aquifer_sha256": "9921128dcd152d58dbda0b7699c53b1465741d28beefc83b123e75665efa26e0"
+    },
+    "soil": {
+      "sy": 0.08578108253590341,
+      "soil_k_scale": 0.7604663090324436,
+      "aquifer_sha256": "3a0cfd6d8ba7148bb99dfe75f6793d2c24d53067059935f1f69ef17d1c84d9d3"
+    },
+    "joint": {
+      "sy": 0.05897649394476756,
+      "soil_k_scale": 0.7604663090324436,
+      "aquifer_sha256": "9921128dcd152d58dbda0b7699c53b1465741d28beefc83b123e75665efa26e0"
+    }
+  },
+  "baseline": {
+    "infilt": 0.009693202389888229,
+    "soil_k_scale": 1.7090251638790477,
+    "rmin_scale": 0.5268563071530533,
+    "gw_k_scale": 7.525532802093359,
+    "gw_kv_scale": 3.031042230681505,
+    "sy": 0.08578108253590341,
+    "drain_scale": 1.6892755190171385,
+    "exchange_scale": 0.02472991439530846,
+    "bedrock_sy": 0.02509970410755712,
+    "deep_resistance_length_m": 127.47114479364947
+  }
+}

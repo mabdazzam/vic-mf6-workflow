@@ -1,0 +1,43 @@
+{
+  "evaluation": "20261130T011618Z-e3b95acb76d4",
+  "iteration": 4,
+  "member": "r059",
+  "objective": 3.044538783682016,
+  "groups": {
+    "gw_w2": 0.2996345077421887,
+    "gw_w3": 0.5358807040306492,
+    "q_low": 0.37435991495083865,
+    "q_volume": 1.8346636569583394
+  },
+  "parameters": {
+    "infilt": 0.009693202389888229,
+    "soil_k_scale": 1.7090251638790477,
+    "rmin_scale": 0.5268563071530533,
+    "gw_k_scale": 7.525532802093359,
+    "gw_kv_scale": 3.031042230681505,
+    "sy": 0.08578108253590341,
+    "drain_scale": 1.6892755190171385,
+    "exchange_scale": 0.02472991439530846,
+    "bedrock_sy": 0.02509970410755712,
+    "deep_resistance_length_m": 127.47114479364947
+  },
+  "fixed": {
+    "soil_depth_scale": 2.0,
+    "channel_refinement": 2,
+    "observation_reference": "noaa_point_v1",
+    "bedrock_thickness_m": 2.0,
+    "channel_resistance": "bed_only",
+    "soil_stress_mode": "retention",
+    "forcing_directory": "/scratch/abdazzam/shale-hills-ies-v1/two-well-v1/forcing",
+    "process_diagnostics": true
+  },
+  "selection": "Smallest objective among all 560 completed runs (four-update budget used; not a convergence test).",
+  "run_seconds": 7725.7478224691,
+  "started_utc": "2026-11-30T01:16:18.576311+00:00",
+  "archive": "/home/abd/projects/nmhydro/studies/shale_hills/calibration/ies-two-well-v1/evaluations/20261130T011618Z-e3b95acb76d4",
+  "replay_under_cesm_framework": {
+    "objective": 3.0444329904066993,
+    "image_objective": 3.044538783682016,
+    "record": "/home/abd/projects/nmhydro/studies/shale_hills/verification/cesm-field-replay/comparison.json"
+  }
+}

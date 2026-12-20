@@ -1,0 +1,28 @@
+{
+  "parent_table": "/home/abd/projects/nmhydro/studies/shale_hills/calibration/ies/observations.csv",
+  "parent_sha256": "cfb32760e8043fa54c3b8a582f1e4c2ccab6eab605c0894880fd81a5630ebb27",
+  "table_sha256": "c7cce2623f07230b111d07ab94edb61798535155d40d36335b842943bfc3ad7d",
+  "group_shares": {
+    "q_volume": 0.25,
+    "q_low": 0.25,
+    "gw_w1": 0.0,
+    "gw_w2": 0.25,
+    "gw_w3": 0.25
+  },
+  "counts": {
+    "gw_w1": 74,
+    "gw_w2": 91,
+    "gw_w3": 97,
+    "q_low": 87,
+    "q_volume": 18
+  },
+  "period": [
+    "2009-01-01",
+    "2010-12-30"
+  ],
+  "initialization": "2008 rerun under the selected new forcing; do not reuse old-forcing states for calibration.",
+  "evaluation": "2011 has been inspected and is not untouched validation.",
+  "rule": "All observation values, dates, aggregation and sigma scales unchanged. W1 predictions retained at zero weight; W2/W3 split the groundwater half of the objective.",
+  "W1_reason": "Shallow 1.10 m well; near-bottom pressure readings have limited depth support. No new wider censoring threshold or deletion. Selection follows inspection of results and must be reported as such.",
+  "status": "Targets prepared only; no PEST job submitted. Complete and review forcing first."
+}

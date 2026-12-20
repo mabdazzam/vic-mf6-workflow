@@ -1,0 +1,17 @@
+coupling:
+  exchange_conductivity_scale: 0.02472991439530846
+  exchange_length_m: 0.3
+  exchange_table: /home/abd/projects/nmhydro/studies/cesm-scaling-discovery/payload/shale/m1/exchange.csv
+  head_transform: pressure_head_from_interface_elevation
+  interval_days: 0.125
+mf6:
+  library: /home/abd/projects/nmhydro/vic-mf6-submit/build/stehekin-full-6gQzJnKk/mf6-build/srcbmi/libmf6.so
+  max_solve_iterations: 2000
+  namefile: /home/abd/projects/nmhydro/studies/shale_hills/verification/shallow-regolith/moderate/mf6/mfsim.nam
+run:
+  directory: /home/abd/projects/nmhydro/studies/shale_hills/verification/shallow-regolith/moderate/output
+vic:
+  global_file: /home/abd/projects/nmhydro/studies/shale_hills/verification/shallow-regolith/moderate/global.txt
+  library: /home/abd/projects/nmhydro/studies/cesm-scaling-discovery/payload/libvic_shale.so
+  mpi_processes: 4
+  omp_threads: 1

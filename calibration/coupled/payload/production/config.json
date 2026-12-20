@@ -1,0 +1,6 @@
+{
+  "root": "/scratch/abdazzam/shale-hills-ies-v1",
+  "image": "/scratch/abdazzam/shale-hills-ies-v1/runtime/shale.sif",
+  "exe": "/scratch/abdazzam/shale-hills-ies-v1/two-well-v1/bin/pestpp-ies",
+  "runner": "/scratch/abdazzam/shale-hills-ies-v1/two-well-v1/runner.py"
+}

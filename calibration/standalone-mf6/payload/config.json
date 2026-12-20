@@ -1,0 +1,75 @@
+{
+  "baseline_parameters": {
+    "soil_depth_scale": 2.0,
+    "soil_k_scale": 0.7730481551751548,
+    "gw_k_scale": 7.999999999999999,
+    "sy": 0.0783287317879891,
+    "infilt": 0.009035917711134342,
+    "rmin_scale": 0.5758714775483269,
+    "exchange_scale": 0.027190547694454004,
+    "drain_scale": 0.32561193862738397,
+    "channel_refinement": 2,
+    "observation_reference": "noaa_point_v1",
+    "bedrock_thickness_m": 2.0,
+    "channel_resistance": "bed_only",
+    "soil_stress_mode": "retention",
+    "forcing_directory": "/scratch/abdazzam/shale-hills-ies-v1/two-well-v1/forcing",
+    "process_diagnostics": true,
+    "gw_kv_scale": 1.817866631828317,
+    "bedrock_sy": 0.016323136372641444,
+    "deep_resistance_length_m": 109.71751282053602
+  },
+  "land_parameters": {
+    "Ds": 0.0012439153736945629,
+    "Dsmax": 17.579904149365763,
+    "Ws": 0.5493370527341184,
+    "infilt": 0.01118416932544822,
+    "soil_k_scale": 2.448550953280033,
+    "rmin_scale": 0.6356208176116368
+  },
+  "land_evaluation": "6927cf98f401e786",
+  "mf6_executable": "/opt/shale/bin/mf6",
+  "workers": 16,
+  "popsize": 8,
+  "maxiter": 4,
+  "seed": 20261129,
+  "bounds": {
+    "gw_k_scale": [
+      0.5,
+      8.0
+    ],
+    "gw_kv_scale": [
+      0.189,
+      5.0
+    ],
+    "sy": [
+      0.05,
+      0.25
+    ],
+    "bedrock_sy": [
+      0.005,
+      0.035
+    ],
+    "drain_scale": [
+      0.05,
+      2.0
+    ],
+    "deep_resistance_length_m": [
+      100.0,
+      10000.0
+    ]
+  },
+  "setup": "Same 625 triangular columns and two groundwater layers as the field application. Native DISV/NPF/STO/DRN/RCHA/OC/IMS; no API package, no libmf6, no coupler.",
+  "recharge": "Prescribed spatial three-hour ARNO bottom drainage from the selected standalone VIC run, converted mm/interval to m/day. Read from fixed RCHA input; VIC is not executed inside any groundwater evaluation.",
+  "period": "2008 initialization; 2009\u20132010 W2/W3 calibration; selected MF6 member continues from its own end-2010 heads through 2011.",
+  "comparison": "Groundwater-only fitting; W1 and streamflow diagnostic. Outlet = prescribed VIC surface runoff + MF6 channel drainage + seepage; recharge is never added to outlet a second time. Conceptual deep export is separately budgeted. This is a prescribed-recharge standalone MF6 comparator, not an independently observed recharge product.",
+  "optimization": "Log-parameter differential evolution; 48 members, at most four generations (240 evaluations), no polishing. Same bounds as coupled groundwater calibration. No calibration data from 2011.",
+  "source": "https://modflow6.readthedocs.io/en/latest/_mf6io/gwf-rcha.html",
+  "shared_sha256": {
+    "parameters.nc": "49649790222022e4b785bf43c9181363a69c5193525fa0bdf3b123f9f3c3c6ef",
+    "well_mapping.csv": "26db26a3991081276df866e18855b6e560ceb706591d1c927218883c6765a65a",
+    "geometry.npz": "ced198565151883afd6becdeb49105921e3635c7398dca86114b31aa0aceccc6",
+    "channel_connections.csv": "f371d41079b0fb76e6cef0f014e771c163c427c58fc45bf09649412022bf360c",
+    "domain.nc": "4a4ebace4194f48c6e4f78f8159fdd7a8dd2483cff20e91c97a660bbb8536939"
+  }
+}

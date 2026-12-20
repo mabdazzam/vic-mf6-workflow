@@ -1,0 +1,30 @@
+{
+  "case": "moderate",
+  "horizon_conductivity_multiplier": 1.3,
+  "calibration_years": [
+    2009,
+    2010
+  ],
+  "selection": "decision.json: moderate_versus_reference",
+  "sha256": {
+    "moderate/config.yml": "9028c9c45d8a2f1f285a12d3bde630ee9dd160318c4f303380448fd5559aecfe",
+    "moderate/global.txt": "d52d64ae3fa9e275c391da4e5f5b01eaa5bf1034198d71d408100248f6866424",
+    "moderate/aquifer.txt": "3a0cfd6d8ba7148bb99dfe75f6793d2c24d53067059935f1f69ef17d1c84d9d3",
+    "moderate/run.sh": "9328c754c98232ad85b727cce38bb11d596dbfc6a4b807fc27bcc5d96e0b3394",
+    "moderate/mf6/FLOW.api": "b8f076268fa2a309e949aebdcfb046074babdb177a170bd4fa8566bb5137210a",
+    "moderate/mf6/FLOW.disv": "c922d380130308cbdbff38cbb471ae7244a7befb1681d650d245837479361806",
+    "moderate/mf6/FLOW.ic": "df117ada89930f6311ee7ee917e86390db118c39bc1ac7d0abeb7e73daf62539",
+    "moderate/mf6/FLOW.nam": "4c16eaed5b32c13d79f3bad24609b0a604cca70d65e55e39857df0e1198edd2d",
+    "moderate/mf6/FLOW.npf": "5fe09612fcb437d2ead89ecd9c0473f3a41c714dd710c32e0b6f93f32449bca1",
+    "moderate/mf6/FLOW.oc": "ac4bb8dd997a8c7a2fbf87f2926a42488529fc21d48f2cc5bae73f9d18b42049",
+    "moderate/mf6/FLOW.sto": "ddff7a3ffcabbde8bf3d56318505cba56ba77955ac2bdbb3e11e25c7ef7e36ee",
+    "moderate/mf6/channel.drn": "b1f0b4f5750b9cc367d950cda80d24154052c04a1625d4dab977f8da67a99244",
+    "moderate/mf6/deep_exit.drn": "0e996e7a609963aca6f39df819a5365beabb79792f23248546485b5b53621c2e",
+    "moderate/mf6/mfsim.nam": "ac58f8519cd05c0e286946287d71122d61ea029625efb444ef0602a72f18447f",
+    "moderate/mf6/seepage.drn": "49395c7cce0b1d10ba65e5ebe25bea824775e71f2e109f76e2ca7f26c7d1b366",
+    "moderate/mf6/shale_hills.ims": "f02a341d8df5ffb211823c10dc4709af9a551e8cd7f170fc80acaa41a60494a9",
+    "moderate/mf6/shale_hills.tdis": "3420728f39410d35ebe5a447be6362b81e61d2592dcd10a29734f5e73cb4d36a",
+    "../cesm-field-replay/inputs/parameters.nc": "a7d4a22b62affdade2cae2eeabc1a8d539eb7877d4d43fbcd1ce7a56e223125a",
+    "../cesm-field-replay/inputs/domain.nc": "4a4ebace4194f48c6e4f78f8159fdd7a8dd2483cff20e91c97a660bbb8536939"
+  }
+}

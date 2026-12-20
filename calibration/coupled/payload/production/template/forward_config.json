@@ -1,0 +1,63 @@
+{
+  "source_root": "/scratch/abdazzam/shale-hills-ies-v1/two-well-v1/source",
+  "fixed_parameters": {
+    "soil_depth_scale": 2.0,
+    "channel_refinement": 2,
+    "observation_reference": "noaa_point_v1",
+    "bedrock_thickness_m": 2.0,
+    "channel_resistance": "bed_only",
+    "soil_stress_mode": "retention",
+    "forcing_directory": "/scratch/abdazzam/shale-hills-ies-v1/two-well-v1/forcing",
+    "process_diagnostics": true
+  },
+  "parameter_bounds": {
+    "infilt": [
+      0.005,
+      0.3
+    ],
+    "soil_k_scale": [
+      0.3,
+      3.0
+    ],
+    "rmin_scale": [
+      0.5,
+      1.658
+    ],
+    "gw_k_scale": [
+      0.5,
+      8.0
+    ],
+    "gw_kv_scale": [
+      0.189,
+      5.0
+    ],
+    "sy": [
+      0.05,
+      0.25
+    ],
+    "drain_scale": [
+      0.05,
+      2.0
+    ],
+    "exchange_scale": [
+      0.003,
+      0.03
+    ],
+    "bedrock_sy": [
+      0.005,
+      0.035
+    ],
+    "deep_resistance_length_m": [
+      100.0,
+      10000.0
+    ]
+  },
+  "observation_table": "/scratch/abdazzam/shale-hills-ies-v1/two-well-v1/observations.csv",
+  "archive_root": "/scratch/abdazzam/shale-hills-ies-v1/two-well-v1/production/evaluations",
+  "start": "2008-01-01",
+  "days": 1096,
+  "hours": 3,
+  "bundle_root": "/scratch/abdazzam/shale-hills-ies-v1/bundle",
+  "native_root": "/opt/shale",
+  "vic_executable": "/opt/shale/bin/vic_image.exe"
+}

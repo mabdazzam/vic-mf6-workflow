@@ -1,0 +1,9 @@
+{
+  "baseline": "/home/abd/projects/nmhydro/studies/shale_hills/verification/storm-fit/midpoint",
+  "baseline_library": "20865948ffb4380cf99f9f9e6b806130158c028cc5a0f161de9aed74171d32fa",
+  "candidate_library": "5231ddf493302d98e2c29edfc0502930904cc37f57179d15c0a9042eea4f8276",
+  "period": "2008\u20132011 continuous",
+  "controls": "Frozen midpoint. Identical weather, initialization, parameters, donor limit, drains, MPI layout, and exchange interval.",
+  "changed": "Receiver-side upward transfer after filling available pore storage. Unponded soil surface.",
+  "assessment": "Hydrostatic and gradient tests, native water balance, annual runoff pathways, prior common dates and thresholds for flow/wells, same RTH2 probe registrations."
+}

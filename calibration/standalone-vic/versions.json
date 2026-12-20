@@ -1,0 +1,43 @@
+{
+  "container": {
+    "image": "vic-mf6:shale-ies-20261123",
+    "built_from": "container/Dockerfile (base image vic-mf6:regional-hpc-20261012), docker build --network=host",
+    "docker_archive": "shale-ies-20261123.tar",
+    "docker_archive_bytes": 2212828160,
+    "docker_archive_sha256": "8c444285097a88e43e32b798ab7e91cd978f27ac084e63e577de9c4043171404",
+    "image_id_prefix": "89988bc969b7",
+    "sif": "/scratch/abdazzam/shale-hills-ies-v1/runtime/shale.sif, built on the cluster by container/convert.sh (apptainer build ... docker-archive://shale-ies-20261123.tar); its sha256 was written only to shale.sif.sha256 on the cluster",
+    "python": {
+      "flopy": "3.9.5",
+      "geopandas": "1.1.1",
+      "mpi4py": "4.1.1",
+      "netCDF4": "1.7.3",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "pyemu": "1.7.0",
+      "pyproj": "3.7.2",
+      "PyYAML": "6.0.3",
+      "scipy": "1.18.1",
+      "xmipy": "1.5.0"
+    }
+  },
+  "vic": {
+    "executable": "/opt/shale/bin/vic_image.exe",
+    "sha256": "022a33d88229b396225b883221ead8e87132a0a9bfa1558c243f5ab73476dffd",
+    "version": "VIC 5.0.1 image driver, GIT tag shale-supply-fingerprinted, GCC 13.3.0",
+    "base_vic_commit": "e7bee51c6856d8b7a23dfe8613867ed90f177b5e (vic-mf6 bundle VIC, as recorded by studies/cesm-scaling-discovery/README.txt)",
+    "runoff_c_sha256": "705fafacf9bac9b8ae71fecae91f4003da88ae0afb896ff37d0b9c1d9db894a5",
+    "supply_patch": "container/context/groundwater-supply.patch (sha256 7f0641b2ba02eeb00bdce7be744f5d68094363c77f7d32cad2e2e8931aab4f51)",
+    "source_hashes": "container/context/source_fingerprints.json",
+    "note": "run with every VIC_GW_* variable removed: native ARNO baseflow, no MF6"
+  },
+  "optimizer": {
+    "program": "scipy.optimize.differential_evolution",
+    "scipy": "1.18.1",
+    "settings": "payload/config.json (seed 20261129, popsize 8, maxiter 4, updating deferred, polish False, tol 0.01, atol 0, 16 workers)"
+  },
+  "scripts": {
+    "standalone_vic_py_sha256": "9827c5f2c9f08cc6a0633f9dec70e40880dad0067c173d6044521fed53bf964b",
+    "note": "payload/standalone_vic.py as run"
+  }
+}

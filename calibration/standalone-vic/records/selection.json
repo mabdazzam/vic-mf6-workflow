@@ -1,0 +1,44 @@
+{
+  "selection": {
+    "evaluation": "6927cf98f401e786",
+    "parameters": {
+      "Ds": 0.0012439153736945629,
+      "Dsmax": 17.579904149365763,
+      "Ws": 0.5493370527341184,
+      "infilt": 0.01118416932544822,
+      "soil_k_scale": 2.448550953280033,
+      "rmin_scale": 0.6356208176116368
+    },
+    "objective": 2.8239121508380367,
+    "evaluations": 240,
+    "generations": 4,
+    "optimizer_converged": false,
+    "message": "Maximum number of iterations has been exceeded."
+  },
+  "best_of_all_evaluations": {
+    "evaluation": "6927cf98f401e786",
+    "objective": 2.8239121508380367
+  },
+  "final_generation": {
+    "generation": 4,
+    "parameters": {
+      "Ds": 0.0012439153736945629,
+      "Dsmax": 17.579904149365763,
+      "Ws": 0.5493370527341184,
+      "infilt": 0.01118416932544822,
+      "soil_k_scale": 2.448550953280033,
+      "rmin_scale": 0.6356208176116368
+    },
+    "convergence": 0.05461133995963331
+  },
+  "checks": {
+    "gate": {
+      "passed": true,
+      "zero_groundwater_exchange": true,
+      "arno_parameter_changes_baseflow": true,
+      "restart_max_difference_m3": 0.0,
+      "native_seconds_per_simulated_day": 2.0715945279225707
+    }
+  },
+  "slurm_accounting": "710370|COMPLETED|0:0|00:00:12\n710370.batch|COMPLETED|0:0|00:00:12\n710370.extern|COMPLETED|0:0|00:00:12\n710371|COMPLETED|0:0|03:19:23\n710371.batch|COMPLETED|0:0|03:19:23\n710371.extern|COMPLETED|0:0|03:19:23\n"
+}

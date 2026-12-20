@@ -1,0 +1,19 @@
+A bounded two-factor calibration of the 1.3x Shale Hills model
+Use 2008 initialization, score 2009 and 2010, and carry the chosen parameters into 2011.
+Keep all model physics, heads at initialization, aquifer geometry, forcing, time steps
+and the existing channel package. Lower effective specific yield causes a given net
+recharge to produce a larger water-table change. Lower VIC vertical saturated
+conductivity changes drainage and runoff partition in the soil. The supply inventory
+uses the same specific yield as MF6. Source conductivities keep their spatial patterns.
+Select the alternative values together from the archived member with the smallest
+mean of annual seven-day storm mean absolute errors divided by the archive median for
+each year. Four factorial cases comprise the reference, lower Sy, lower VIC soil K,
+and both. Archived member selection is exploratory, and the other fitted parameters
+of that member can differ. Run the three new cases continuously through 2011;
+restrict fitting and selection to calibration dates.
+Balanced objective: require lower seven-day volume MAE and higher daily NSE in BOTH
+calibration years than the 1.3x reference, no reduction in annual log-NSE greater than
+0.02, neither well RMSE higher by more than 0.02 m. Choose by mean annual ratio of
+storm MAE to the reference among qualifying options. Independently designate best
+storm fit by that same storm objective, including the reference. Freeze selections
+before reading 2011 scores. Evaluate only the selections and reference in 2011.

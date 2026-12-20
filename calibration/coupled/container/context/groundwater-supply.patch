@@ -1,0 +1,87 @@
+--- a/vic/vic_run/src/runoff.c
++++ b/vic/vic_run/src/runoff.c
+@@ -8,6 +8,57 @@
+ #include <errno.h>
+ 
+ #include <vic_run.h>
++
++/* Optional groundwater donor budget, expressed as a cell-area depth rate.
++ * Apply it before adding water to VIC, so OUT_GW_EXCHANGE remains the exact
++ * transfer delivered to MF6. Every vegetation/snow tile receives the same
++ * per-area bound; their weighted sum therefore obeys the cell bound.
++ * This reader is intended for the explicitly single-threaded driver path.
++ */
++static double
++groundwater_supply_limit(double lat, double lon)
++{
++    static double *lats = NULL, *lons = NULL, *rates = NULL;
++    static size_t count = 0;
++    static int loaded = 0;
++    const char *path = getenv("VIC_GW_MAX_UPWARD_FILE");
++    size_t i;
++    if (path == NULL || path[0] == '\0') {
++        return HUGE_VAL;
++    }
++    if (!loaded) {
++        FILE *stream = fopen(path, "r");
++        char line[1024];
++        if (!stream) { log_err("Cannot open VIC_GW_MAX_UPWARD_FILE: %s", path); }
++        while (fgets(line, sizeof(line), stream)) {
++            double a, b, rate;
++            char extra;
++            if (sscanf(line, "%lf %lf %lf %c", &a, &b, &rate, &extra) != 3 ||
++                !isfinite(a) || !isfinite(b) || !isfinite(rate) || rate < 0.) {
++                log_err("Invalid groundwater supply record in %s", path);
++            }
++            for (i = 0; i < count; i++) {
++                if (fabs(a-lats[i]) <= 1.e-8 && fabs(b-lons[i]) <= 1.e-8) {
++                    log_err("Duplicate groundwater supply coordinate in %s", path);
++                }
++            }
++            lats = realloc(lats, (count+1)*sizeof(double));
++            lons = realloc(lons, (count+1)*sizeof(double));
++            rates = realloc(rates, (count+1)*sizeof(double));
++            if (!lats || !lons || !rates) { log_err("Cannot allocate groundwater supply table"); }
++            lats[count] = a; lons[count] = b; rates[count] = rate; count++;
++        }
++        if (ferror(stream)) { log_err("Cannot read groundwater supply table"); }
++        fclose(stream);
++        loaded = 1;
++    }
++    for (i = 0; i < count; i++) {
++        if (fabs(lat-lats[i]) <= 1.e-8 && fabs(lon-lons[i]) <= 1.e-8)
++            return rates[i];
++    }
++    log_err("No groundwater supply limit for lat %.12f lon %.12f", lat, lon);
++    return 0.;
++}
+ 
+ static double
+ get_environment_double(const char *name,
+@@ -93,6 +144,7 @@
+     double                     gw_reference_depth_m = 0.0;
+     double                     gw_external_head_m = 0.0;
+     double                     gw_exchange_length_m = 0.0;
++    double                     gw_supply_limit_mm_step = HUGE_VAL;
+     double                     rel_moist;
+     double                     evap[MAX_LAYERS][MAX_FROST_AREAS];
+     double                     sum_liq;
+@@ -118,6 +170,8 @@
+     gw_head_formulation = false;
+ 
+     if (gw_enabled) {
++        gw_supply_limit_mm_step = groundwater_supply_limit(soil_con->lat,
++            soil_con->lng) / global_param.runoff_steps_per_day;
+         if (strcmp(gw_formulation, "head") == 0) {
+             gw_head_formulation = true;
+         }
+@@ -463,6 +517,9 @@
+                 }
+ 
+                 /* Positive exchange removes water from the VIC soil column. */
++                if (dt_gw_exchange < -gw_supply_limit_mm_step) {
++                    dt_gw_exchange = -gw_supply_limit_mm_step;
++                }
+                 liq[lindex] -= dt_gw_exchange;
+                 gw_exchange[fidx] += dt_gw_exchange;
+             }

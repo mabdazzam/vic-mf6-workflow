@@ -54,7 +54,11 @@ python3 shale-hills/extract.py return-on return-off
 python3 shale-hills/score.py return-on return-off
 python3 shale-hills/export.py
 
-# The strong-scaling benchmarks ran on the Discovery cluster and are not run
-# by default; scaling/README.md lists their commands. The timings the paper
-# reads are tracked in scaling/*/records.
+# Calibration and the strong-scaling benchmarks ran on the Discovery cluster
+# and are not run by default; calibration/README.md and scaling/README.md list
+# their commands. Their records are tracked. These checks take seconds: the
+# calibrated parameters are the ones in the inputs, and both standalone
+# searches replay from their records.
+python3 calibration/check_inputs.py
+python3 calibration/replay_de.py
 ```

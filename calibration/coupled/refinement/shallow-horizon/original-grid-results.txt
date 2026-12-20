@@ -1,0 +1,44 @@
+Shallow groundwater conductivity at Shale Hills
+
+Selected configuration for an independent-period comparison: moderate (1.3x).
+The 3x run was planned first. Its W1 depth errors motivated the exploratory
+1.3x run. The decision criteria and observation dates stayed fixed. Both
+original-grid runs completed 8,768 three-hour exchanges covering the 2008
+initialization and the 2009–2010 calibration period. Results below use direct
+outlet delivery, the same as the manuscript. Larger NSE and log-NSE are better;
+smaller RMSE, volume error and weighted objective are better.
+
+                              2009                     2010
+                      Original   1.3x    3x    Original   1.3x    3x
+Daily streamflow NSE    0.667   0.686  0.770     0.308   0.342  0.463
+Daily log-NSE           0.685   0.693  0.700     0.693   0.693  0.688
+W1 depth RMSE (m)       0.219   0.220  0.291     0.240   0.244  0.350
+W2 depth RMSE (m)       0.324   0.296  0.231     0.287   0.262  0.236
+Storm volume MAE (mm)   6.281   5.584  4.061    30.144  28.901 26.190
+
+The 1.3x run improved seven-day volume error in ten of eleven selected storms.
+It improved W2 and kept both wells within 2 cm of the original RMSE in both
+years. The original PEST++ objective fell from 3.0444 to 2.9017. Its monthly
+flow and weekly W2 terms improved; its weekly transformed-flow term increased
+slightly. The aggregate score and the individual objectives measure different
+parts of the response.
+
+Faster lateral groundwater delivery can sharpen streamflow and lower water
+levels. In 2010 the 3x test moved W2 mean depth bias from -0.163 to -0.024 m,
+but moved W1 from +0.001 to +0.201 m (positive means too deep). During the
+May 2010 storm week, increasing conductivity from the reference to 3x raised
+lateral regolith inflow into channel cells from 7.55 to 9.77 mm and channel
+drainage from 7.29 to 9.16 mm. The modeled pathways support the mechanism;
+field observations constrain the outlet and well responses.
+
+Important limits remain. On the highest observed flow decile the moderate case
+delivered 70.5% of observed volume in 2009 and 42.7% in 2010 (original 66.8%
+and 40.8%). On 112 paired days in 2010 with zero measured flow, both runs
+simulated an average of 0.066 mm/day. Conductivity is effective and thickness
+weighted, and its multiplier has not been independently measured. The
+experiment fixed all other calibrated parameters. Keep 2011 separate and
+evaluate the frozen moderate case before changing the manuscript fit.
+
+Files: annual-scores.csv, calibration-objective.csv, event-volumes.csv,
+event-budgets.csv, well-depth-errors.csv, poststorm-wells.csv, flow-regimes.csv,
+balances.json, decision.json. See README.txt for input provenance and commands.

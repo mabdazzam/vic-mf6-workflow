@@ -1,0 +1,3 @@
+pargpnme,inctyp,derinc,derinclb,forcen,derincmul,dermthd,splitthresh,splitreldiff,splitaction
+mf6,relative,0.01,0.0,switch,2.0,parabolic,1e-05,0.5,smaller
+vic,relative,0.01,0.0,switch,2.0,parabolic,1e-05,0.5,smaller
