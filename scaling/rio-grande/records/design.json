@@ -1,0 +1,15 @@
+{
+  "site": "regional",
+  "cpu": "Intel Xeon Gold 5218, 2 sockets x 16 cores, 2.3 GHz, 192 GB",
+  "hosts": {
+    "1": "discovery-g9",
+    "2": "discovery-g10",
+    "3": "discovery-g11"
+  },
+  "repetitions": 3,
+  "placement": "one MPI process per physical core (logical CPUs 1-15 and 17-31); hyperthread siblings unused",
+  "excluded": "v1-m28: failed at start; the regional land adapter requires river cells in every MODFLOW submodel",
+  "annual_exchange_m3": 1088414937.4252996,
+  "annual_outlet_m3": 3848028742.306088,
+  "source": "vicmf6-scaling-r3 jobs 716280-716282, exchange_bounds=physical"
+}

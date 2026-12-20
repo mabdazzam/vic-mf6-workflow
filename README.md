@@ -53,4 +53,8 @@ python3 shale-hills/standalone.py
 python3 shale-hills/extract.py return-on return-off
 python3 shale-hills/score.py return-on return-off
 python3 shale-hills/export.py
+
+# The strong-scaling benchmarks ran on the Discovery cluster and are not run
+# by default; scaling/README.md lists their commands. The timings the paper
+# reads are tracked in scaling/*/records.
 ```

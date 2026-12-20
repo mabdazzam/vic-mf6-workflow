@@ -1,0 +1,16 @@
+--- a/vic/vic_run/src/func_canopy_energy_bal.c
++++ b/vic/vic_run/src/func_canopy_energy_bal.c
+@@ -225,9 +225,10 @@
+                             elevation, prec, Wmax, Wcr, Wpwp, frost_fract,
+                             root, dryFrac, shortwave, Catm, CanopLayerBnd);
+         *Wdew /= MM_PER_M;
+-        // Account for fractional canopy cover
+-        *Evap *= veg_var->fcanopy;
+-        *Wdew *= veg_var->fcanopy;
++        /* Keep canopy-local units here. solve_snow calls snow_intercept with
++         * F=1 and scales water and energy fluxes to the full tile afterward.
++         * Scaling again here loses rainwater when intercepted snow disappears.
++         */
+ 
+         *LatentHeat = Le * (*Evap) * CONST_RHOFW;
+         *LatentHeatSub = 0;
