@@ -2,7 +2,8 @@
 
 ```sh
 # Tests and simulations reported in the VIC-MF6 paper. Each folder writes its
-# outputs to results/ inside it; outputs are not tracked.
+# outputs to results/ inside it; outputs are not tracked. The figure scripts of
+# vic-mf6-paper read these results.
 
 # Get the framework beside this repository and build its VIC library. Build
 # MODFLOW 6 as in vic-mf6/bundle/docs/native-build.md.
@@ -18,4 +19,13 @@ cd ../vic-mf6-workflow
 # (A container also works: build vic-mf6:manuscript with vic-mf6/bundle/scripts/build-image.sh,
 # then run VICMF6_IMAGE=vic-mf6:manuscript ./scripts/build-image.sh.)
 pip install -e '../vic-mf6[runtime,preprocess]' -r requirements-workflow.txt
+
+# Analytical exchange test. One soil store and one MODFLOW 6 cell, compared
+# with the exact solution at 24, 12, 6, 3 and 1 h intervals. Fails if the
+# water balance or first-order convergence check fails. About 1 min.
+python3 verification/analytical-exchange/run.py
+
+# Mapping test between rotated, nonmatching grids. Checks the overlap areas,
+# volume conservation and head averaging. About 1 min.
+python3 verification/mapping/mapping_test.py
 ```
