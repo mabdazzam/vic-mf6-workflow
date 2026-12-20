@@ -1,0 +1,23 @@
+{
+  "product": "NLDAS_FORA0125_H_2.0",
+  "native_latitude": 40.6875,
+  "native_longitude": -77.9375,
+  "PRISM_request_coordinates": [
+    40.6646917,
+    -77.904627
+  ],
+  "hourly_UTC_records": 3744,
+  "PRISM_overlap_dates": 4,
+  "max_day_allocation_error_mm": 3.552713678800501e-15,
+  "sha256": {
+    "verification/evaluation-2012/weather/prism.json": "c6ffde78eda603ec91e983346c66434fe07d9f57e5f17e39f174492e53a2ca8c",
+    "data/processed/forcing.2012.nc": "0c947fb2ebaf78d39f2837872a1cf39dcadfc8a4c6994d1c445f420ba50a6d25",
+    "verification/evaluation-2012/weather/forcing.2012.nc": "88a30e62b10146ad3082f8cdbdd311bd478a1a94d1fbf4373c41d6bec74955b5",
+    "data/weather/processed/2012-01.nc": "6d771c5aeb23a16c9f79c31e3da8310bb7abdd41906ebed32016b67cbbeeabc0",
+    "data/weather/processed/2012-02.nc": "efbeb905cc43c88f077b39dd51f1c6041d6c0d13a5294a12dc8f998c0256093f",
+    "data/weather/processed/2012-03.nc": "85b2e207cb9d0388fe4b09f516736ce913af0a5e8b04acaa3e31bafa0ccb7510",
+    "data/weather/processed/2012-04.nc": "b71a64ba97b4e854ba6d773b4adcff5f7947fa80820d6f4b1602f2740efd0935",
+    "data/weather/processed/2012-05.nc": "abd2013d48a4e367fe20a37b532a5e51d0ea9cc3b984b51ff7d598a9ab5d7475",
+    "data/weather/processed/2012-06.nc": "442f721f356671bc3d3730072aaa2f729b03b05351c71a26fa60d1a3b9574f41"
+  }
+}

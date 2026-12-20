@@ -28,4 +28,29 @@ python3 verification/analytical-exchange/run.py
 # Mapping test between rotated, nonmatching grids. Checks the overlap areas,
 # volume conservation and head averaging. About 1 min.
 python3 verification/mapping/mapping_test.py
+
+# Shale Hills simulations. return-on is the reported run, 2008 to June 2012;
+# return-off sets the upward supply to zero, 2008-2011. prepare.py
+# checks the inputs against shale-hills/inputs/manifest.csv. Each run takes
+# about 50 min on four cores; MPIEXEC sets the launcher. Inputs: VIC domain,
+# calibrated parameters and hourly weather (2008-2011 published Shale Hills
+# forcing, 2012 NLDAS-2 with PRISM precipitation), the MODFLOW 6 model, the
+# overlap table, and the observations and site locations used for scoring.
+python3 shale-hills/prepare.py
+sh shale-hills/run.sh return-on
+sh shale-hills/run.sh return-off
+
+# Standalone VIC and MODFLOW 6, the models the paper compares with VIC-MF6:
+# the VIC image driver with its own baseflow, and MODFLOW 6 with that baseflow
+# as recharge, each with its own calibrated parameters. About 15 min on one core.
+make -C ../vic-mf6/bundle/components/vic/vic/drivers/image LOG_LVL=30
+export VIC_EXECUTABLE=$PWD/../vic-mf6/bundle/components/vic/vic/drivers/image/vic_image.exe
+export MF6_EXECUTABLE=/path/to/mf6
+python3 shale-hills/standalone.py
+
+# Reduce the coupled runs to daily and 3 h series and score them, then write
+# the tables behind the paper's Shale Hills figures to shale-hills/results/paper.
+python3 shale-hills/extract.py return-on return-off
+python3 shale-hills/score.py return-on return-off
+python3 shale-hills/export.py
 ```

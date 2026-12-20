@@ -1,0 +1,4 @@
+well,cell,model_surface_m,depth_reference_m,survey_well_top_m,reference
+W1,165,265.96700000000004,266.0674652457328,266.06,noaa_point_v1
+W2,314,265.0033333333334,264.8219904139345,265.16,noaa_point_v1
+W3,57,266.231,266.1064512581741,265.85,noaa_point_v1
